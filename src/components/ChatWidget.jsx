@@ -95,10 +95,10 @@ const ChatWidget = () => {
             {!isOpen && (
                 <button
                     onClick={toggleChat}
-                    className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform duration-300 z-50 group"
+                    className="fixed bottom-10 right-10 w-20 h-20 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full shadow-lg flex items-center justify-center hover:scale-110 transition-transform duration-300 z-50 group"
                     aria-label="Open Chat"
                 >
-                    <ChatbotIcon />
+                    <ChatbotIcon size={40} />
                     <span className="absolute -top-10 scale-0 group-hover:scale-100 transition-transform bg-gray-800 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap">
                         Chat with AI
                     </span>
@@ -107,7 +107,7 @@ const ChatWidget = () => {
 
             {/* Chat Window */}
             {isOpen && (
-                <div className="fixed bottom-6 right-6 w-[380px] h-[600px] max-h-[80vh] bg-white rounded-xl shadow-2xl flex flex-col z-50 overflow-hidden border border-gray-200 font-sans animate-fade-in-up">
+                <div className="fixed bottom-10 right-10 w-[380px] h-[600px] max-h-[80vh] bg-white rounded-xl shadow-2xl flex flex-col z-50 overflow-hidden border border-gray-200 font-sans animate-fade-in-up">
                     {/* Header */}
                     <div className="bg-[#0b0c2a] text-white p-3 flex items-center justify-between shrink-0">
                         <div className="flex items-center gap-2">
@@ -145,8 +145,8 @@ const ChatWidget = () => {
 
                                     <div
                                         className={`max-w-[80%] p-3 text-sm shadow-sm ${msg.sender === 'user'
-                                                ? 'bg-[#0b0c2a] text-white rounded-2xl rounded-tr-none'
-                                                : 'bg-white text-gray-800 rounded-2xl rounded-tl-none border border-gray-100'
+                                            ? 'bg-[#0b0c2a] text-white rounded-2xl rounded-tr-none'
+                                            : 'bg-white text-gray-800 rounded-2xl rounded-tl-none border border-gray-100'
                                             } ${msg.isError ? 'border-red-300 bg-red-50 text-red-600' : ''}`}
                                     >
                                         {msg.text}

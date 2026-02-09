@@ -1,16 +1,18 @@
 import Dashboard from "../components/Dashboard.jsx";
-import {useUser} from "../hooks/useUser.jsx";
+import { useUser } from "../hooks/useUser.jsx";
 import InfoCard from "../components/InfoCard.jsx";
-import {Coins, Wallet, WalletCards} from "lucide-react";
-import {addThousandsSeparator} from "../util/util.js";
-import {useNavigate} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { Coins, Wallet, WalletCards } from "lucide-react";
+import { addThousandsSeparator } from "../util/util.js";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import axiosConfig from "../util/axiosConfig.jsx";
-import {API_ENDPOINTS} from "../util/apiEndpoints.js";
+import { API_ENDPOINTS } from "../util/apiEndpoints.js";
 import toast from "react-hot-toast";
 import RecentTransactions from "../components/RecentTransactions.jsx";
 import FinanceOverview from "../components/FinanceOverview.jsx";
 import Transactions from "../components/Transactions.jsx";
+
+import ChatWidget from "../components/ChatWidget.jsx";
 
 const Home = () => {
     useUser();
@@ -29,7 +31,7 @@ const Home = () => {
             if (response.status === 200) {
                 setDashboardData(response.data);
             }
-        }catch (error) {
+        } catch (error) {
             console.error('Something went wrong while fetching dashboard data:', error);
             toast.error('Something went wrong!');
         } finally {
@@ -39,7 +41,7 @@ const Home = () => {
 
     useEffect(() => {
         fetchDashboardData();
-        return () => {};
+        return () => { };
     }, []);
 
     return (
@@ -99,6 +101,7 @@ const Home = () => {
                     </div>
                 </div>
             </Dashboard>
+            <ChatWidget />
         </div>
     )
 }

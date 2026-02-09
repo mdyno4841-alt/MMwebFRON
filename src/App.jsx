@@ -1,4 +1,4 @@
-import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import Income from "./pages/Income.jsx";
 import Expense from "./pages/Expense.jsx";
@@ -6,9 +6,10 @@ import Category from "./pages/Category.jsx";
 import Filter from "./pages/Filter.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
-import {Toaster} from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import LandingPage from "./pages/LandingPage.jsx";
 import Recommendations from "./pages/Recommendations.jsx";
+import AIAssistantPage from "./pages/AIAssistantPage.jsx";
 
 const App = () => {
     return (
@@ -26,6 +27,7 @@ const App = () => {
                     <Route path="/login" element={<Login />} />
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/recommendations" element={<Recommendations />} />
+                    <Route path="/ai-assistant" element={<AIAssistantPage />} />
                 </Routes>
             </BrowserRouter>
         </>
@@ -37,7 +39,7 @@ const Root = () => {
     return isAuthenticated ? (
         <Navigate to="/dashboard" />
     ) : (
-      <Navigate to="/home" />
+        <Navigate to="/home" />
     );
 }
 
